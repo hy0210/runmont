@@ -1,6 +1,7 @@
 # 網站地圖
 
-共 15 頁，另加 404 頁。其中「帳號設定」用來設定 passkey，這次要做；查看與刪除 passkey 屬於後續擴充。
+- **實線框：** 這次要做，共 15 頁，另加 404 頁
+- **虛線框：** 後續擴充，共 6 頁，這次不做
 
 ```mermaid
 flowchart LR
@@ -27,9 +28,19 @@ flowchart LR
   aproducts --> aform["新增／編輯商品<br/>/admin/products/new<br/>/admin/products/:id/edit"]
   adm --> aorders["訂單管理<br/>/admin/orders"]
   aorders --> aorder["訂單詳情<br/>/admin/orders/:id"]
+
+  login -.-> forgot["忘記密碼<br/>/forgot-password"]
+  pub -.-> articles["文章列表<br/>/articles"]
+  articles -.-> article["文章詳情<br/>/articles/:id"]
+  mem -.-> favorites["我的收藏<br/>/favorites"]
+  adm -.-> users["使用者管理<br/>/admin/users"]
+  adm -.-> coupons["折扣碼管理<br/>/admin/coupons"]
+
+  classDef later stroke-dasharray:6 4,fill:#ffffff,stroke:#737373,color:#595959
+  class forgot,articles,article,favorites,users,coupons later
 ```
 
-## 頁面清單
+## 頁面清單：這次要做
 
 ### 前台
 
@@ -39,7 +50,7 @@ flowchart LR
 | 商品列表 | `/products` | 瀏覽上架商品，依分類篩選 |
 | 商品詳情 | `/products/:id` | 查看說明、價格、庫存，加入購物車 |
 | 購物車 | `/cart` | 調整數量、刪除，前往結帳 |
-| 登入 | `/login` | 密碼登入、passkey 登入 |
+| 登入 | `/login` | 密碼登入、用 passkey 登入 |
 | 註冊 | `/register` | 用 Email 和密碼建立帳號 |
 
 ### 會員
@@ -60,6 +71,52 @@ flowchart LR
 | 新增／編輯商品 | `/admin/products/new`、`/admin/products/:id/edit` | 兩者共用同一個表單頁，可調整庫存 |
 | 訂單管理 | `/admin/orders` | 查看所有訂單，依狀態篩選 |
 | 訂單詳情 | `/admin/orders/:id` | 查看內容，改為已出貨 |
+
+## 頁面清單：後續擴充
+
+| 頁面 | 路徑 | 用途 |
+|---|---|---|
+| 忘記密碼 | `/forgot-password` | 重設密碼 |
+| 我的收藏 | `/favorites` | 查看收藏的商品 |
+| 文章列表 | `/articles` | 瀏覽戶外裝備文章 |
+| 文章詳情 | `/articles/:id` | 閱讀文章 |
+| 使用者管理 | `/admin/users` | 查看會員帳號 |
+| 折扣碼管理 | `/admin/coupons` | 新增、停用折扣碼 |
+
+以下功能不另開頁面，加在現有的頁面上：
+
+| 功能 | 加在哪一頁 |
+|---|---|
+| 查看與刪除 passkey | 帳號設定 |
+| 退款 | 後台的訂單詳情 |
+| 使用折扣碼 | 結帳 |
+| 加入收藏 | 商品詳情 |
+
+## 使用者故事與頁面對照
+
+| 故事 | 頁面 |
+|---|---|
+| 1. 瀏覽商品 | 首頁、商品列表 |
+| 2. 查看商品詳情 | 商品詳情 |
+| 3. 使用購物車 | 商品詳情、購物車 |
+| 4. 註冊與密碼登入 | 註冊、登入 |
+| 5. 登出 | 導覽列（會員頁面共用） |
+| 6. 建立訂單 | 結帳 |
+| 7. 查看訂單 | 我的訂單、訂單詳情 |
+| 8. 付款 | 訂單詳情 |
+| 9. 重新付款 | 訂單詳情 |
+| 10. 登入後台 | 後台登入 |
+| 11. 管理商品 | 商品管理、新增／編輯商品 |
+| 12. 管理訂單 | 訂單管理、後台的訂單詳情 |
+| 13. 設定 passkey | 帳號設定 |
+| 14. 用 passkey 登入 | 登入 |
+| 15. 查看與刪除 passkey（後續擴充） | 帳號設定 |
+| 16. 忘記密碼（後續擴充） | 忘記密碼 |
+| 17. 退款（後續擴充） | 後台的訂單詳情 |
+| 18. 折扣碼（後續擴充） | 結帳、折扣碼管理 |
+| 19. 收藏商品（後續擴充） | 商品詳情、我的收藏 |
+| 20. 使用者管理（後續擴充） | 使用者管理 |
+| 21. 文章（後續擴充） | 文章列表、文章詳情 |
 
 ## 進入頁面的規則
 
