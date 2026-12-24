@@ -1,6 +1,6 @@
 # 網站地圖
 
-共 15 頁，另加 404 頁。其中「帳號設定」屬於 passkey 功能，標為「盡量做」。
+共 15 頁，另加 404 頁。其中「帳號設定」用來設定 passkey，這次要做；查看與刪除 passkey 屬於後續擴充。
 
 ```mermaid
 flowchart LR
@@ -20,7 +20,7 @@ flowchart LR
   mem --> checkout["結帳<br/>/checkout"]
   mem --> orders["我的訂單<br/>/orders"]
   orders --> order["訂單詳情<br/>/orders/:id"]
-  mem -.-> account["帳號設定<br/>（盡量做）<br/>/account"]
+  mem --> account["帳號設定<br/>/account"]
 
   adm --> alogin["後台登入<br/>/admin/login"]
   adm --> aproducts["商品管理<br/>/admin/products"]
@@ -39,7 +39,7 @@ flowchart LR
 | 商品列表 | `/products` | 瀏覽上架商品，依分類篩選 |
 | 商品詳情 | `/products/:id` | 查看說明、價格、庫存，加入購物車 |
 | 購物車 | `/cart` | 調整數量、刪除，前往結帳 |
-| 登入 | `/login` | 密碼登入；passkey 登入（盡量做） |
+| 登入 | `/login` | 密碼登入、passkey 登入 |
 | 註冊 | `/register` | 用 Email 和密碼建立帳號 |
 
 ### 會員
@@ -49,7 +49,7 @@ flowchart LR
 | 結帳 | `/checkout` | 填寫收件資料，建立訂單 |
 | 我的訂單 | `/orders` | 查看自己的所有訂單 |
 | 訂單詳情 | `/orders/:id` | 查看訂單、付款、付款結果、重新付款 |
-| 帳號設定（盡量做） | `/account` | 新增、查看、刪除 passkey |
+| 帳號設定 | `/account` | 新增 passkey（查看、刪除為後續擴充） |
 
 ### 後台
 
